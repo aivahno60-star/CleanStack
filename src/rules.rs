@@ -285,6 +285,16 @@ pub fn is_hard_protected_path(path: &Path) -> bool {
         return true;
     }
 
+    // Allow standard macOS/Unix temporary directories (e.g. /var/folders, /var/tmp)
+    #[cfg(unix)]
+    if path.starts_with("/var/folders")
+        || path.starts_with("/var/tmp")
+        || path.starts_with("/private/var/folders")
+        || path.starts_with("/private/var/tmp")
+    {
+        return false;
+    }
+
     let mut normal_count = 0usize;
     for comp in path.components() {
         if let Component::Normal(seg) = comp {
