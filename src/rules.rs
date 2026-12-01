@@ -526,18 +526,37 @@ mod tests {
 
     #[test]
     fn blocks_hard_protected_os_and_toolchain_paths() {
-        assert!(is_hard_protected_path(Path::new(r"C:\Windows\System32")));
-        assert!(is_hard_protected_path(Path::new(r"C:\Program Files\App")));
-        assert!(is_hard_protected_path(Path::new(r"C:\")));
-        assert!(is_hard_protected_path(Path::new(
-            r"C:\Users\user\.vscode\extensions\ms-python\node_modules"
-        )));
-        assert!(is_hard_protected_path(Path::new(
-            r"C:\Users\user\.cache\codex-runtimes\node_modules"
-        )));
-        assert!(is_hard_protected_path(Path::new(
-            r"C:\Users\user\miniconda3\Lib\__pycache__"
-        )));
+        #[cfg(windows)]
+        {
+            assert!(is_hard_protected_path(Path::new(r"C:\Windows\System32")));
+            assert!(is_hard_protected_path(Path::new(r"C:\Program Files\App")));
+            assert!(is_hard_protected_path(Path::new(r"C:\")));
+            assert!(is_hard_protected_path(Path::new(
+                r"C:\Users\user\.vscode\extensions\ms-python\node_modules"
+            )));
+            assert!(is_hard_protected_path(Path::new(
+                r"C:\Users\user\.cache\codex-runtimes\node_modules"
+            )));
+            assert!(is_hard_protected_path(Path::new(
+                r"C:\Users\user\miniconda3\Lib\__pycache__"
+            )));
+        }
+
+        #[cfg(unix)]
+        {
+            assert!(is_hard_protected_path(Path::new("/")));
+            assert!(is_hard_protected_path(Path::new("/usr/local/bin")));
+            assert!(is_hard_protected_path(Path::new("/etc/nginx")));
+            assert!(is_hard_protected_path(Path::new(
+                "/home/user/.vscode/extensions/ms-python/node_modules"
+            )));
+            assert!(is_hard_protected_path(Path::new(
+                "/home/user/.cache/codex-runtimes/node_modules"
+            )));
+            assert!(is_hard_protected_path(Path::new(
+                "/home/user/miniconda3/Lib/__pycache__"
+            )));
+        }
     }
 
     #[test]
